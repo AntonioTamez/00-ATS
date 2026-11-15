@@ -13,3 +13,6 @@
 - source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/story-archshell-layout-and-config-loading-plan.md`
   summary: Move the cursor state file from hand-written sorted-key JSON onto the canonical YAML emitter, `write_text`, and `yaml_read`.
   evidence: Story 1.6's plan assigned it to 1.7; the user deferred it on 2026-11-14 because it changes a persisted format (existing JSON state files must still load) and would raise the story to high risk.
+- source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/story-end-to-end-no-op-flow-on-three-oses-plan.md`
+  summary: `test_records.py::test_concurrent_writers_get_distinct_seqs` failed once under a full-suite run on Windows and passed 5/5 alone and on the next full run.
+  evidence: pre-existing flake (records code and test untouched since 4a1d73b); likely the subprocess racer timing under load. Settle by running the test in a loop under parallel CPU load and checking the racer's timeout and seq contention.
