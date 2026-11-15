@@ -19,3 +19,4 @@
 - source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/story-end-to-end-no-op-flow-on-three-oses-plan.md`
   summary: `test_records.py::test_concurrent_writers_get_distinct_seqs` failed once under a full-suite run on Windows and passed 5/5 alone and on the next full run.
   evidence: pre-existing flake (records code and test untouched since 4a1d73b); likely the subprocess racer timing under load. Settle by running the test in a loop under parallel CPU load and checking the racer's timeout and seq contention.
+  resolved: 2026-11-15 -- not a test flake but a Windows bug: an exclusive create of a delete-pending claim raised `PermissionError`. Fixed with `files.open_exclusive` (bounded retry on Windows), used by the record claims and the cursor-state lock; plan `plan-fix-windows-delete-pending-exclusive-create.md`.
