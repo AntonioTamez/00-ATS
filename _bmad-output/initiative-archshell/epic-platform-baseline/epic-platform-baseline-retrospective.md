@@ -154,7 +154,7 @@ Decisions and remediation after the retro, recorded with their evidence.
 - **R5, R6, R7** recorded in deferred-work.md with their target epics.
 - **Prompt files** (open deferred entry): the engine now deletes a prompt file once the state moves past it (PR #18, merged at 6872d5d).
 - **R8** assessed on 2026-11-20: no change needed. The plugin never speaks `archshell/hook/v1` or `archshell/verdict/v1`; all three hooks use `--host claude-code` (`hooks.json:10,22,33`), which the R9 smoke now runs from the installed wheel.
-- **R9** fixed: the release workflow runs `archshell-engine` from the installed wheel on all three OSes (PR #19, CI green; its first real run is the next signed release).
-- **R10, R12** and the nested `.archshell` guard from the R4 review fixed by the user's decision of 2026-11-20 (PR #20, commit 5b99257, CI green).
+- **R9** fixed: the release workflow runs `archshell-engine` from the installed wheel on all three OSes (PR #19, merged at 7103227; its first real run is the next signed release).
+- **R10, R12** and the nested `.archshell` guard from the R4 review fixed by the user's decision of 2026-11-20 (PR #20, merged at 5b82e62).
 - The story 1.13 plan's unsupported "already proven by hand" claim was corrected.
 

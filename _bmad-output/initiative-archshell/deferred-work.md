@@ -30,7 +30,7 @@
 - source_plan: `_bmad-output/initiative-archshell/plan-fix-engine-project-root.md`
   summary: A nested `.archshell/` below the project root (e.g. `sub/.archshell/` left by the pre-fix engine) makes `next`/`submit` run from `sub/` resolve to `sub/`, while guard-write (run from the project root) protects only the root's `.archshell/` (`domain/hooks.py:154-156` matches only `relative[0] == ".archshell"`).
   evidence: Review of the R4 fix. No engine version was released, so no real project has such a folder yet; settle by making guard-write block any path with an `.archshell` component, or by documenting that nested roots are separate projects.
-  resolved: 2026-11-20 -- guard-write blocks any path with an `.archshell` segment (arch-shell PR #20, commit 5b99257); plan `plan-fix-epic1-low-findings.md`.
+  resolved: 2026-11-20 -- guard-write blocks any path with an `.archshell` segment (arch-shell PR #20, merged at 5b82e62); plan `plan-fix-epic1-low-findings.md`.
 
 - source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (R5)
   summary: guard-write matches only `Write|Edit|MultiEdit|NotebookEdit`, so Bash writes into `.archshell/` get through.
@@ -47,12 +47,12 @@
 - source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (R10)
   summary: Config is loaded on every `submit`, even for steps that do not use `max_retries`, so an invalid `config.yaml` stops a flow mid-way that `next` would continue.
   evidence: `engine/cli.py:191`. Low.
-  resolved: 2026-11-20 -- `submit` loads the config only when the pending step has an output schema (arch-shell PR #20, commit 5b99257); plan `plan-fix-epic1-low-findings.md`.
+  resolved: 2026-11-20 -- `submit` loads the config only when the pending step has an output schema (arch-shell PR #20, merged at 5b82e62); plan `plan-fix-epic1-low-findings.md`.
 
 - source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (R12)
   summary: `issued()` returns the stored English text but re-renders Spanish from the current catalog, so after a catalog change a repeated `next` differs between languages.
   evidence: `domain/workflow.py:236-238`. Low.
-  resolved: 2026-11-20 -- `issued()` re-renders from the current catalog in every language (arch-shell PR #20, commit 5b99257); plan `plan-fix-epic1-low-findings.md`.
+  resolved: 2026-11-20 -- `issued()` re-renders from the current catalog in every language (arch-shell PR #20, merged at 5b82e62); plan `plan-fix-epic1-low-findings.md`.
 
 - source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (R3)
   summary: `ask`/`confirm` results are not validated: `{"confirmed": false}`, `"yes"`, and `{}` all advance like a confirmation, and no test submits a declined confirm.
