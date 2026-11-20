@@ -156,5 +156,6 @@ Decisions and remediation after the retro, recorded with their evidence.
 - **R8** assessed on 2026-11-20: no change needed. The plugin never speaks `archshell/hook/v1` or `archshell/verdict/v1`; all three hooks use `--host claude-code` (`hooks.json:10,22,33`), which the R9 smoke now runs from the installed wheel.
 - **R9** fixed: the release workflow runs `archshell-engine` from the installed wheel on all three OSes (PR #19, merged at 7103227; its first real run is the next signed release).
 - **R10, R12** and the nested `.archshell` guard from the R4 review fixed by the user's decision of 2026-11-20 (PR #20, merged at 5b82e62).
+- **S1** done on 2026-11-20: signed tag `v0.1.0-rc.1` (SSH signature, verified by GitHub) published `archshell` and `archshell-dotnet` `0.1.0rc1` to TestPyPI and `Archshell.Analyzer` `0.1.0-rc.1` to GitHub Packages (release run 44831615857). The clean install passed on all three OSes, including the R9 smoke (`archshell-engine smoke ok`). TestPyPI refuses a second pending publisher with the same owner, repository, workflow, and environment, so `archshell-dotnet`'s publisher was registered after the first run created `archshell`, and the failed `publish` job was re-run.
 - The story 1.13 plan's unsupported "already proven by hand" claim was corrected.
 
