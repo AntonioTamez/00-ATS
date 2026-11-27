@@ -3,7 +3,7 @@ title: 'End-to-end no-op flow on three OSes'
 type: 'feature'
 ticket: '13'
 created: '2026-11-15'
-status: 'built'
+status: done
 baseline_revision: '4a1d73be35bfc5a6de0a32ea0e4751090ba5e6ac'
 route: 'full'
 route_source: 'auto'

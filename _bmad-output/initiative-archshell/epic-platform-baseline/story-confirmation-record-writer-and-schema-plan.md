@@ -3,7 +3,7 @@ title: 'Confirmation-record writer and schema'
 type: 'feature'
 ticket: '8'
 created: '2026-11-14'
-status: 'built'
+status: done
 baseline_revision: 'bccf33d67189ad59aff3574380d91f5c72f59f47'
 route: 'full'
 route_source: 'auto'

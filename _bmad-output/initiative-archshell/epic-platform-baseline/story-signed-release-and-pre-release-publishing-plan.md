@@ -3,7 +3,7 @@ title: 'Signed release and pre-release publishing'
 type: 'feature'
 ticket: '11'
 created: '2026-11-14'
-status: 'built'
+status: done
 baseline_revision: 'b79a73cd74492915043c6a65ea7150ca85756b36'
 route: 'full'
 route_source: 'auto'

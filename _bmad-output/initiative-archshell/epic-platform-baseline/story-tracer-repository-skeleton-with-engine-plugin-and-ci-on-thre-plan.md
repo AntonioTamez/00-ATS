@@ -3,7 +3,7 @@ title: 'Tracer: repository skeleton with engine, plugin, and CI on three OSes'
 type: 'feature'
 ticket: '1'
 created: '2026-11-13'
-status: 'built'
+status: done
 baseline_revision: '77c442288e988f5ab55293d7402f5cce7cb3008e'
 route: 'full'
 route_source: 'auto'

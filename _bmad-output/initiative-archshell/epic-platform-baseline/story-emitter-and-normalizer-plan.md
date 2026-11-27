@@ -3,7 +3,7 @@ title: 'Emitter and normalizer'
 type: 'feature'
 ticket: '6'
 created: '2026-11-13'
-status: 'built'
+status: done
 baseline_revision: 'b760a8dda474316371a3534015bc4b45cce97608'
 route: 'full'
 route_source: 'auto'

@@ -3,7 +3,7 @@ title: 'Package boundaries, extension loading, and conformance skeleton'
 type: 'feature'
 ticket: '10'
 created: '2026-11-14'
-status: 'built'
+status: done
 baseline_revision: '590033c0eb1750e88f705bfc6e3d12fae6c908b2'
 route: 'full'
 route_source: 'auto'

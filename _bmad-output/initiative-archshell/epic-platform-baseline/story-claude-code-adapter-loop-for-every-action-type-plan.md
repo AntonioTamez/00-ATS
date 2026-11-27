@@ -3,7 +3,7 @@ title: 'Claude Code adapter loop for every action type'
 type: 'feature'
 ticket: '3'
 created: '2026-11-13'
-status: 'built'
+status: done
 baseline_revision: '8d655e7a2c19e3a58e5b5541cb650e507258a3b4'
 route: 'full'
 route_source: 'auto'

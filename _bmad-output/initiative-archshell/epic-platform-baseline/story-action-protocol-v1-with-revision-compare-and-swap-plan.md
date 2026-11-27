@@ -3,7 +3,7 @@ title: 'Action protocol v1 with revision compare-and-swap'
 type: 'feature'
 ticket: '2'
 created: '2026-11-13'
-status: 'built'
+status: done
 baseline_revision: 'e5cfa2f9a686a32719fd1de4d72e086ddb2d0a9d'
 route: 'full'
 route_source: 'auto'

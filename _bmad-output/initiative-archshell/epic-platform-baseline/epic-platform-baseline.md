@@ -8,6 +8,7 @@ covers: [CAP-14, CAP-12]
 after: []
 assignee: ""
 risk: high
+status: done
 ---
 
 # Platform baseline: engine protocol, schemas, records, and CI on three OSes

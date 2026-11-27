@@ -3,7 +3,7 @@ title: 'Hook sub-protocol: guard-write, check-edit, on-stop'
 type: 'feature'
 ticket: '4'
 created: '2026-11-13'
-status: 'built'
+status: done
 baseline_revision: 'b752120754705a8405beb91da570f78020bfb90e'
 route: 'full'
 route_source: 'auto'

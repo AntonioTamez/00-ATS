@@ -3,7 +3,7 @@ title: 'English and Spanish message catalogs'
 type: 'feature'
 ticket: '9'
 created: '2026-11-14'
-status: 'built'
+status: done
 baseline_revision: '667bb419559931304ca0be4f25de2a1577a85d7a'
 route: 'full'
 route_source: 'auto'

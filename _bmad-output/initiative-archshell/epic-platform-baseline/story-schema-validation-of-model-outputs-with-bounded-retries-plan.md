@@ -3,7 +3,7 @@ title: 'Schema validation of model outputs with bounded retries'
 type: 'feature'
 ticket: '5'
 created: '2026-11-13'
-status: 'built'
+status: done
 baseline_revision: '8ad99f0be90dba4126735ecb28364b694f40cca8'
 route: 'full'
 route_source: 'auto'

@@ -3,7 +3,7 @@ title: '`.archshell/` layout and config loading'
 type: 'feature'
 ticket: '7'
 created: '2026-11-13'
-status: 'built'
+status: done
 baseline_revision: '70f6fd42ad0ee9c31b0d3dfda49be7503196fc37'
 route: 'full'
 route_source: 'auto'
