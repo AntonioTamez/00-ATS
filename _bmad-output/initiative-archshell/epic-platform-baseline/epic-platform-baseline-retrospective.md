@@ -1,7 +1,8 @@
 ---
 epic: epic-platform-baseline
 date: 2026-11-15
-verdict: rejected
+verdict: accepted
+verdict_date: 2026-11-26
 criteria: declared
 headless: false
 ---
@@ -135,6 +136,8 @@ These are proposals. Nothing has been applied, and the user decides what runs.
 
 If the user accepts S1 and S2 as tracked open items, the verdict becomes **accepted-with-open-items**. That is the user's decision to make.
 
+**Human verdict (2026-11-26): accepted.** S1 and S2 were observed and recorded (see Follow-up). The remaining open findings (R3, R5, R6, R7) are deferred to later epics in deferred-work.md, and R11 is an accepted deviation; none is an open item of this epic. Decision (user, 2026-11-26): Done when 1 is met by the scripted-host run in CI on all three OSes plus the live Claude Code run on Windows 11 only; no live run on Linux or macOS is required.
+
 ## Open questions
 
 1. **Verdict override.** Should the epic be accepted with S1 (release never executed) and S2 (live plugin run unrecorded) as open items, or held until both are observed?
@@ -142,9 +145,9 @@ If the user accepts S1 and S2 as tracked open items, the verdict becomes **accep
 3. **R6 / AD-18.** Is an agent-relayed `source: "human_ui"` acceptable as the trust basis for `confirmed_by`, or does the gates epic need a stronger proof that a human answered?
 4. **R11.** Should hook deny reasons follow the developer's language (catalog keys and a `--lang` on hooks), or stay English as they are now?
 
-## Follow-up (2026-11-17)
+## Follow-up (2026-11-17 to 2026-11-26)
 
-Decisions and remediation after the retro, recorded with their evidence.
+Decisions and remediation after the retro, recorded with their evidence. Entries without a date are from 2026-11-17.
 
 - **R1** fixed: the cursor-state lock is an OS advisory lock (arch-shell PR #15, merged at 567b2c3).
 - **R4** fixed: `next`, `submit`, and the hooks resolve one project root by walking up for `.archshell/`, stopping at `.git` (PR #16, merged at 39b649a). The retro's proposed fix (`cd "${CLAUDE_PROJECT_DIR:-.}"` in run.md) would not have worked: Claude Code does not set `CLAUDE_PROJECT_DIR` in the Bash tool.
@@ -152,9 +155,10 @@ Decisions and remediation after the retro, recorded with their evidence.
 - **R3** deferred by the user to epic 2 (deferred-work.md, entry R3).
 - **R11** (open question 4) answered by the user: hook deny reasons stay English, accepted as a recorded deviation. They are written for the agent, and hooks carry no `--lang`. Later retros should not re-flag it.
 - **R5, R6, R7** recorded in deferred-work.md with their target epics.
-- **Prompt files** (open deferred entry): the engine now deletes a prompt file once the state moves past it (PR #18, merged at 6872d5d).
+- **A1, A4, A6** (action item 10) recorded in deferred-work.md on 2026-11-26, after the closure check found them missing.
+- **Prompt files** (open deferred entry), 2026-11-20: the engine now deletes a prompt file once the state moves past it (PR #18, merged at 6872d5d).
 - **R8** assessed on 2026-11-20: no change needed. The plugin never speaks `archshell/hook/v1` or `archshell/verdict/v1`; all three hooks use `--host claude-code` (`hooks.json:10,22,33`), which the R9 smoke now runs from the installed wheel.
-- **R9** fixed: the release workflow runs `archshell-engine` from the installed wheel on all three OSes (PR #19, merged at 7103227; its first real run is the next signed release).
+- **R9** fixed on 2026-11-20: the release workflow runs `archshell-engine` from the installed wheel on all three OSes (PR #19, merged at 7103227; its first real run is the next signed release).
 - **R10, R12** and the nested `.archshell` guard from the R4 review fixed by the user's decision of 2026-11-20 (PR #20, merged at 5b82e62).
 - **S1** done on 2026-11-20: signed tag `v0.1.0-rc.1` (SSH signature, verified by GitHub) published `archshell` and `archshell-dotnet` `0.1.0rc1` to TestPyPI and `Archshell.Analyzer` `0.1.0-rc.1` to GitHub Packages (release run 44831615857). The clean install passed on all three OSes, including the R9 smoke (`archshell-engine smoke ok`). TestPyPI refuses a second pending publisher with the same owner, repository, workflow, and environment, so `archshell-dotnet`'s publisher was registered after the first run created `archshell`, and the failed `publish` job was re-run.
 - **S2** done on 2026-11-26: `/archshell:ping`, `/archshell:run probe` and `probe-report`, and a protected Write were run in a live Claude Code session with the 0.1.0-rc.1 plugin; all behaved as specified. Recorded in the "Live run" sections of plans 1.1, 1.3, and 1.4, and plan 1.13 now cites them.

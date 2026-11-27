@@ -57,3 +57,15 @@
 - source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (R3)
   summary: `ask`/`confirm` results are not validated: `{"confirmed": false}`, `"yes"`, and `{}` all advance like a confirmation, and no test submits a declined confirm.
   evidence: `domain/workflow.py:499-511` (only `llm_task` has `output_schema`). The user deferred it to epic 2 on 2026-11-17, the first flow where declining matters: decide the shape check and what a declined confirm does there, and write it into the spec.
+
+- source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (A1)
+  summary: Exclusive create is done three ways; `records._create_in_place` (`records.py:246`) still calls `os.open` directly instead of `files.open_exclusive`, the helper that fixed the Windows delete-pending bug in the other two.
+  evidence: Retro finding A1 (defer, sweep). Settle in the next refactor sweep.
+
+- source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (A4)
+  summary: Test helpers come in threes: three submission builders and three engine drivers.
+  evidence: `test_protocol.py:47`; `test_messages.py:28,73`; `conftest.py` (`ScriptedHost`, `run_engine`). Retro finding A4 (defer, sweep).
+
+- source_plan: `_bmad-output/initiative-archshell/epic-platform-baseline/epic-platform-baseline-retrospective.md` (A6)
+  summary: Some packages sit outside the import-linter layer contract (`archshell.ports`, the root `archshell/__init__.py`, the .NET pack's imports); `records.py:27` imports the private `files._write_synced`; a leftover tracer stub `archshell/cli/__init__.py` sits beside `engine/cli.py`.
+  evidence: Root `pyproject.toml:28-69`. No cycles and no violation of the existing contracts. Retro finding A6 (defer, low).
