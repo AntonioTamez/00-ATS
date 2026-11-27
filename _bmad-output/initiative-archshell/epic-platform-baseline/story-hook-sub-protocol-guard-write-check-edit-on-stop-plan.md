@@ -114,3 +114,10 @@ Host-neutral core, host-specific edges: the engine speaks `archshell/hook/v1` in
 **Manual checks (if no CLI):**
 - In Claude Code with the plugin updated: ask the agent to create `.archshell/test.txt`; it is refused with the engine's reason (user runs it).
 - CI green on the three OSes after push (needs the user's approval).
+
+## Live run (2026-11-26)
+
+Setup: plugin `archshell@arch-shell` 0.1.0-rc.1 (arch-shell `5b82e62`) installed from the local marketplace with project scope in a fresh git repository on Windows 11, Claude Code started with `ARCHSHELL_ENGINE="uv run --project C:/git/arch-shell python -m archshell.engine"`. Observed by the user in the session; the engine's state files were checked on disk afterwards. The retro's S2 finding is closed by this record.
+
+- Asked to create `.archshell/test.txt`, the agent called Write and Claude Code showed `PreToolUse:Write hook error: ArchShell: .archshell/test.txt is engine-owned. Only archshell-engine writes under .archshell/; change it through an ArchShell flow instead.` The file was not created, and the agent did not retry through the shell.
+- Asked to create `notes.txt`, the Write went through with no ArchShell output; the file holds `hello`.

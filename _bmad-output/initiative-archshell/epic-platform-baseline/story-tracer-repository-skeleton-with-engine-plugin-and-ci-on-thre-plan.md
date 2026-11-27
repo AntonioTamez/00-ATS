@@ -110,3 +110,9 @@ The `done` message is the tracer's only action; story 1.2 replaces it with the f
 **Manual checks (if no CLI):**
 - GitHub Actions run on the pushed branch: three green jobs (needs the user's push approval).
 - `/archshell:ping` in Claude Code shows the `done` action (user runs it).
+
+## Live run (2026-11-26)
+
+Setup: plugin `archshell@arch-shell` 0.1.0-rc.1 (arch-shell `5b82e62`) installed from the local marketplace with project scope in a fresh git repository on Windows 11, Claude Code started with `ARCHSHELL_ENGINE="uv run --project C:/git/arch-shell python -m archshell.engine"`. Observed by the user in the session; the engine's state files were checked on disk afterwards. The retro's S2 finding is closed by this record.
+
+- `/archshell:ping` printed `{"schema":"archshell/action/v1","type":"llm_task","feature":"probe","action_id":"da84175a-…","revision":1,"prompt_file":".archshell/state/prompts/da84175a-….md"}`; `.archshell/state/probe.yaml`, the prompt file, and `.archshell/locks/probe.lock` were written in the project root.

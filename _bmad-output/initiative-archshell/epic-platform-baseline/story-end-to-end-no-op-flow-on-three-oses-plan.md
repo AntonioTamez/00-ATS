@@ -110,7 +110,7 @@ After patches: `uv run python -m pytest` 664 passed, 2 skipped (one earlier run 
 
 ## Design Notes
 
-"From the Claude Code plugin" means from the plugin's own contract files (`run.md` rules and the `hooks.json` strings), run by a scripted host. CI cannot run Claude Code or a model. The plugin's live behavior is the hand-run (hitl) checks of 1.1/1.3/1.4; those runs were never recorded (corrected 2026-11-17, retro finding S2). A literal parse of `hooks.json` keeps the test honest: change a hook command and the no-op run breaks.
+"From the Claude Code plugin" means from the plugin's own contract files (`run.md` rules and the `hooks.json` strings), run by a scripted host. CI cannot run Claude Code or a model. The plugin's live behavior is the hand-run (hitl) checks of 1.1/1.3/1.4; those runs were not recorded when this plan was written (corrected 2026-11-17, retro finding S2); they were run and recorded on 2026-11-26 in the "Live run" sections of plans 1.1, 1.3, and 1.4. A literal parse of `hooks.json` keeps the test honest: change a hook command and the no-op run breaks.
 
 ## Verification
 

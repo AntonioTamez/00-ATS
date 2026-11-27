@@ -128,3 +128,12 @@ Result shapes the command submits: `llm_task` → `{"text": <agent answer>}`; `a
 **Manual checks (if no CLI):**
 - `/archshell:run probe` and `/archshell:run probe-report` in Claude Code with the override set (user runs them).
 - CI green on the three OSes after push (needs the user's approval).
+
+## Live run (2026-11-26)
+
+Setup: plugin `archshell@arch-shell` 0.1.0-rc.1 (arch-shell `5b82e62`) installed from the local marketplace with project scope in a fresh git repository on Windows 11, Claude Code started with `ARCHSHELL_ENGINE="uv run --project C:/git/arch-shell python -m archshell.engine"`. Observed by the user in the session; the engine's state files were checked on disk afterwards. The retro's S2 finding is closed by this record.
+
+- `/archshell:run probe` ran to the end: `probe.yaml` ended at step 4, revision 5, action `done`, attempts 0 (all five actions submitted once each).
+- `/archshell:run probe-report`: an `archshell-task` agent answered the prompt ("Probe: reply with one short sentence…"), the submit returned the `report` action, and the session showed `Probe report: the protocol stopped with a report action.`; `probe-report.yaml` ended at step 1, revision 2.
+- `.archshell/state/prompts/` was empty afterwards (prompt cleanup, arch-shell PR #18).
+- Claude Code lists the engine's own state writes (`Updated .archshell\state\…`, `Deleted …prompts…`) as file changes; they come from the engine run through Bash, not from agent writes.

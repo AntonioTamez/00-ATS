@@ -157,5 +157,6 @@ Decisions and remediation after the retro, recorded with their evidence.
 - **R9** fixed: the release workflow runs `archshell-engine` from the installed wheel on all three OSes (PR #19, merged at 7103227; its first real run is the next signed release).
 - **R10, R12** and the nested `.archshell` guard from the R4 review fixed by the user's decision of 2026-11-20 (PR #20, merged at 5b82e62).
 - **S1** done on 2026-11-20: signed tag `v0.1.0-rc.1` (SSH signature, verified by GitHub) published `archshell` and `archshell-dotnet` `0.1.0rc1` to TestPyPI and `Archshell.Analyzer` `0.1.0-rc.1` to GitHub Packages (release run 44831615857). The clean install passed on all three OSes, including the R9 smoke (`archshell-engine smoke ok`). TestPyPI refuses a second pending publisher with the same owner, repository, workflow, and environment, so `archshell-dotnet`'s publisher was registered after the first run created `archshell`, and the failed `publish` job was re-run.
+- **S2** done on 2026-11-26: `/archshell:ping`, `/archshell:run probe` and `probe-report`, and a protected Write were run in a live Claude Code session with the 0.1.0-rc.1 plugin; all behaved as specified. Recorded in the "Live run" sections of plans 1.1, 1.3, and 1.4, and plan 1.13 now cites them.
 - The story 1.13 plan's unsupported "already proven by hand" claim was corrected.
 
