@@ -29,7 +29,7 @@ Handoff notes for continuing the ArchShell work in a new session. Last updated 2
 
 ## Open items
 
-- **Live-test leftovers:** the plugin is installed with project scope in `C:\git\archshell-live`. Remove it with `/plugin uninstall archshell@arch-shell` in Claude Code inside that folder, then delete the folder.
+- **Live-test leftovers:** the plugin is uninstalled and `C:\git\archshell-live` is empty. An open shell still held the empty folder, so the user deletes it later.
 - **Deferred to epic 2:** R3. `ask`/`confirm` results are not validated, and a declined confirm advances like an accepted one. Decide the shape check and what a declined confirm does, and write it into the epic 2 spec.
 - **Deferred to later epics:** R5 and R6 go to `epic-gates-verify-change-control`. R7 (together with the state-to-canonical-YAML entry, which names no target epic yet), A1, and A4 go to a later refactor sweep, and A6 is low priority. See `deferred-work.md`.
 - **Accepted deviation:** R11. Hook deny reasons stay English. Do not re-flag it.
