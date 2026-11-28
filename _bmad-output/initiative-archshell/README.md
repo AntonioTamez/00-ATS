@@ -21,7 +21,7 @@ Handoff notes for continuing the ArchShell work in a new session. Last updated 2
 
 **Epic 1, `epic-platform-baseline`: done (2026-11-26).** All 13 stories are `done`. The retrospective (`epic-platform-baseline/epic-platform-baseline-retrospective.md`) has `verdict: accepted`, and its Follow-up section lists every remediation:
 
-- R1, R2, R4, R9, R10, R12, the prompt cleanup, and the nested `.archshell` guard are fixed (arch-shell PRs #15 to #20, merged).
+- R1, R2, R4, R9, R10, R12, the prompt cleanup, and the nested `.archshell` guard are fixed (arch-shell PRs #15 to #20, merged); PR #21 (merged at 96c1e65) documents the two-step TestPyPI pending-publisher setup.
 - S1: the first signed pre-release, `v0.1.0-rc.1`, is published to TestPyPI (`archshell`, `archshell-dotnet` `0.1.0rc1`) and GitHub Packages (`Archshell.Analyzer` `0.1.0-rc.1`).
 - S2: the live Claude Code plugin run is recorded in the "Live run" sections of plans 1.1, 1.3, and 1.4.
 
@@ -29,7 +29,6 @@ Handoff notes for continuing the ArchShell work in a new session. Last updated 2
 
 ## Open items
 
-- **arch-shell PR #21** (`docs/testpypi-pending-publisher`): a README fix for the two-step TestPyPI pending-publisher setup. Awaiting the user's merge. The local `C:\git\arch-shell` checkout is on that branch; switch back to `main` after the merge.
 - **Live-test leftovers:** the plugin is installed with project scope in `C:\git\archshell-live`. Remove it with `/plugin uninstall archshell@arch-shell` in Claude Code inside that folder, then delete the folder.
 - **Deferred to epic 2:** R3. `ask`/`confirm` results are not validated, and a declined confirm advances like an accepted one. Decide the shape check and what a declined confirm does, and write it into the epic 2 spec.
 - **Deferred to later epics:** R5 and R6 go to `epic-gates-verify-change-control`. R7 (together with the state-to-canonical-YAML entry, which names no target epic yet), A1, and A4 go to a later refactor sweep, and A6 is low priority. See `deferred-work.md`.
