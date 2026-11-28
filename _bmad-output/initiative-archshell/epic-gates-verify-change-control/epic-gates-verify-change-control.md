@@ -52,3 +52,5 @@ One project template. Reconcile is epic-charter-growth-reconcile; the other 20 t
 
 - Decision: `CiProvider` and the GitHub provider are built here, where `CODEOWNERS` and the workflow are generated (2026-11-13).
 - Waits on epic 3 because: needs a bootstrapped Clean + Screaming project.
+- Decision: FR-11's "every `architecture.yaml` rule maps to at least one generated test or compile-time constraint" is enforced here, deferred from epic-pattern-selection-charter: `verify` fails on a rule with no test or constraint; rules arrive with stable ids (user's decision, 2026-11-27).
+- Decision: adds the FR-22 category (environment error vs rule violation) as an optional field of `archshell/error/v1`, deferred from epic-pattern-selection-charter (user's decision, 2026-11-27).

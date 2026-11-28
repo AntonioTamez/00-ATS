@@ -50,3 +50,4 @@ The initiative follows capability boundaries for a single owner with agent lanes
 - Decision: FR-35 LLM providers (`archshell.providers`) are out of Phase 1, per the spec's non-goals (2026-11-13).
 - Decision: `verify` is epic-gates-verify-change-control's interface; epics 6–8 add their checks to it (2026-11-13).
 - Decision: the repository is named `arch-shell`; package and command names stay `archshell` (user's decision, 2026-11-13).
+- Source conflict: PRD FR-9 (also design README §4) — ADR at `docs/adr/0001-architecture.md` vs architecture spine AD-23 `docs/adr/architecture.md`, never sequential numbers. Resolved (user's decision, 2026-11-27): AD-23 wins; PRD FR-9 and README §4 corrected to `docs/adr/architecture.md`.

@@ -46,3 +46,4 @@ One project template only. Gates and `verify` belong to epic-gates-verify-change
 ## Notes
 
 - Waits on epic 2 because: needs a confirmed charter and its version pins.
+- Decision: this epic extends the charter transaction that epic-pattern-selection-charter writes through the AD-8 journal (`.archshell/txn.json`) to the scaffold, and proves FR-15a atomicity across charter and scaffold (user's decision, 2026-11-27).

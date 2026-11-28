@@ -152,7 +152,7 @@ When the developer rejects or questions the proposal, ArchShell explains the ben
 **Functional requirements:**
 
 #### FR-9: ADR
-ArchShell writes `docs/adr/0001-architecture.md` with the chosen pattern(s), the drivers, the rejected alternatives and why, and whether the decision was automatic or human (FR-5, FR-8).
+ArchShell writes `docs/adr/architecture.md` with the chosen pattern(s), the drivers, the rejected alternatives and why, and whether the decision was automatic or human (FR-5, FR-8).
 
 #### FR-10: Architecture guide
 ArchShell writes `ARCHITECTURE.md` with layers, responsibilities, rules in prose, and examples, as guidance for humans and the agent.
