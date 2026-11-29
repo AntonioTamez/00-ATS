@@ -10,7 +10,7 @@ covers = ["CAP-14", "CAP-12"]
 id = 2
 slug = "epic-pattern-selection-charter"
 title = "Pattern selection and the recorded charter"
-covers = ["CAP-1", "CAP-2"]
+covers = ["CAP-1", "CAP-2", "CAP-13", "CAP-14"]
 after = [{ epic = 1, needs = "the action protocol, schemas, record writer, and message catalogs" }]
 
 [[epic]]

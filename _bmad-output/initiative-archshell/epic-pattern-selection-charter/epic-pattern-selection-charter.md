@@ -4,7 +4,7 @@ key: ""
 type: epic
 title: "Pattern selection and the recorded charter"
 parent: initiative-archshell
-covers: [CAP-1, CAP-2]
+covers: [CAP-1, CAP-2, CAP-13, CAP-14]
 after: []
 assignee: ""
 risk: high
@@ -48,3 +48,11 @@ Capability boundary: selection and charter only; no scaffold (epic-bootstrap-sca
 ## Notes
 
 - Waits on epic 1 because: needs the action protocol, schemas, record writer, and message catalogs.
+- Decision: epic 2 writes the charter files through the AD-8 bootstrap journal (`.archshell/txn.json`); epic 3 extends the same transaction to the scaffold, so FR-15a atomicity across charter and scaffold is proven in epic 3 (user's decision, 2026-11-27).
+- Decision (R3, deferred from epic 1): every `ask`/`confirm` result is schema-checked (`{"confirmed": bool}` for confirm, `{"answer": string}` for ask); a mismatch is refused as `invalid_output` with no retries. Each `confirm` step declares its decline branch: the proposal's decline enters the FR-8 override path; a step with no declared branch ends in a `report` and writes nothing (user's decision, 2026-11-27).
+- Decision: the agent drafts the golden set (15–20 requests with expected patterns, from `02-ARQUITECTURA/*` samples, including Spanish and deliberately unclear requests); the user reviews and approves each expected answer, and threshold calibration waits on that approval (user's decision, 2026-11-27).
+- Decision: FR-13 deferred to epic-feature-spec-plan, and FR-11's rule-to-test mapping to epic-gates-verify-change-control; this epic gives every rule a stable `id` (user's decision, 2026-11-27).
+- Decision: the ADR path is `docs/adr/architecture.md` per AD-23, never sequential numbers; PRD FR-9 and design README §4 corrected (user's decision, 2026-11-27).
+- Decision: the bootstrap confirmation record uses a new flow `charter` (`records/bootstrap/<seq>-charter.yaml`); the record schema bumps to `archshell/record/v2` with an idempotent v1→v2 migration, and spine AD-10 now lists `charter` (user's decision, 2026-11-27).
+- Decision: the "does a project template ship" flag (FR-8) comes from a sorted `project_templates` list the language pack declares on its extension object, validated by the core and checked by pack conformance; the .NET pack ships it empty until epic 3 adds Clean + Screaming (user's decision, 2026-11-27).
+- Decision (epic-1 retro action 9): the error convention is the existing one, now written in the spine's Consistency Conventions (Errors): domain returns refusal values, adapters raise typed exceptions mapped only in the driving layer, stable snake_case `<noun>_<problem>` codes in one core registry checked against both catalogs; the FR-22 environment/violation category goes to epic-gates-verify-change-control (user's decision, 2026-11-27).

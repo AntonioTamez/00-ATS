@@ -48,3 +48,4 @@ Capability boundary: up to a confirmed plan. Policies are classified here and ge
 
 - Decision: handoffs — FR-60 policies classified here, generated in epic 7; FR-54 extensions requested from epic 7; FR-55 pre-plan growth wired in epic 8 (2026-11-13).
 - Waits on epic 4 because: needs the gates and the `verify` interface.
+- Decision: FR-13 is delivered here, deferred from epic-pattern-selection-charter: the first feature workflow loads the charter before generating anything and refuses a charter whose pinned schema version differs (AD-14) (user's decision, 2026-11-27).

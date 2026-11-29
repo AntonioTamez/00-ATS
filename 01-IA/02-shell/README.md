@@ -289,7 +289,7 @@ error, so tuning is biased toward asking.
 
 | Artifact | Audience | Content |
 |---|---|---|
-| `docs/adr/0001-architecture.md` | Humans | Chosen pattern(s), drivers, rejected alternatives and why |
+| `docs/adr/architecture.md` | Humans | Chosen pattern(s), drivers, rejected alternatives and why |
 | `ARCHITECTURE.md` | Humans + LLM | Layers, responsibilities, rules in prose, examples |
 | `architecture.yaml` | Gates (source of truth) | Layers, allowed dependencies, naming, port and contract locations |
 | `tests/Architecture.Tests/` | Compiler / CI | Tests generated from `architecture.yaml`; never hand-edited |
@@ -298,7 +298,7 @@ error, so tuning is biased toward asking.
 # architecture.yaml (sketch)
 version: 1
 language: dotnet-csharp
-adr: docs/adr/0001-architecture.md
+adr: docs/adr/architecture.md
 patterns: [clean, screaming]
 modules: [Appointments, Billing, Patients]          # screaming: top level = business capability
 layers:

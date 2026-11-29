@@ -1,0 +1,146 @@
+# Stories of epic-pattern-selection-charter in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: selection flow from a request to architecture.yaml"
+description = "Adds `/archshell:init` and a `bootstrap` flow whose steps carry results forward: the developer's request, an llm_task extracting drivers, modules, and per-module capabilities into a closed `archshell/drivers/v1` schema, deterministic scoring against provisional Clean and Clean + Screaming cards, a confirm of the proposal, and a minimal `charter/base.yaml` (with the capabilities as epic 3's backlog handoff) from which `architecture.yaml` (language, patterns, modules, core and pack version pins) is rendered, both written through the `.archshell/txn.json` journal, and adds the core's error-code registry that every new code joins."
+verify = "In the scripted host on Windows, Linux, and macOS, a clear Clean + Screaming request ends with that proposal confirmed, `base.yaml` and `architecture.yaml` written, and every unestablished driver recorded as `unknown`."
+covers = ["CAP-1", "CAP-2", "CAP-13"]
+after = ["1.2", "1.3", "1.5", "1.6", "1.7", "1.9", "1.10"]
+hitl = false
+risk = "high"
+references = ["architecture-archshell/architecture-archshell.md#consistency-conventions","architecture-archshell/architecture-archshell.md#ad-6", "architecture-archshell/architecture-archshell.md#ad-8", "architecture-archshell/architecture-archshell.md#ad-14"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Branching flows and validated human answers (R3)"
+description = "Lets a step branch on its result, validates every `ask`/`confirm` result (`{\"answer\": string}`, `{\"confirmed\": bool}`) refusing a mismatch as `invalid_output` with no retries, and routes a declined confirm to its declared branch, the proposal's being the override branch entry 6 fills, or else to a `report` that writes nothing."
+verify = "A declined confirm takes its declared branch, one with none ends in a `report` with no file written, and `{}`, `\"yes\"`, `{\"confirmed\": \"no\"}`, and `{\"answer\": 3}` are refused."
+covers = ["CAP-1"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Pattern card schema and the 18-card catalog"
+description = "Defines `archshell/pattern-card/v1` (signals, anti-signals, combines_with, excludes, discriminators, driver weights), distills the 18 launch cards from `02-ARQUITECTURA/*` into `archshell-core/catalog/` replacing the tracer's provisional cards, and puts each discriminator's English and Spanish wording in the message catalogs."
+verify = "All 18 cards validate, every `combines_with`/`excludes` target exists, every discriminator has an `en` and `es` catalog entry, and the catalog loads in a fixed codepoint order."
+covers = ["CAP-1", "CAP-14"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Deterministic scoring and the D3 proposal policy"
+description = "Scores every card from the drivers with `Decimal` arithmetic, resolves combinations through `combines_with`/`excludes`, and proposes only when score >= 0.75, margin >= 0.15, no critical driver is `unknown`, and no `excludes` conflict holds, with shipped default thresholds that optional `config.yaml` fields override."
+verify = "Table tests show the same drivers give the same ranking on three OSes, and each FR-4 criterion, failing alone, stops the automatic proposal."
+covers = ["CAP-1"]
+after = [1, 3, "1.7"]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Discriminating questions and the top-two fallback"
+description = "Asks, one at a time and at most five times, the plain-language question on the unknown driver that best separates the top candidates, and when the budget runs out presents the top two with their tradeoffs for the developer to choose, recording the human decision in `charter/base.yaml`."
+verify = "A scripted unclear request gets only separating questions, never more than five, and an exhausted budget ends in a human choice between the top two recorded in `base.yaml`."
+covers = ["CAP-1"]
+after = [2, 4]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Override with explained tradeoffs and module edits"
+description = "Fills the proposal's decline branch from entry 2: explains what the developer's alternative would lose, refuses an override that creates an `excludes` conflict, lets the developer edit the extracted modules, records an accepted override with its tradeoffs in `charter/base.yaml`, and shows for every option whether a project template ships for it, from a sorted `project_templates` list the language pack declares on its extension object (empty until epic 3) and the core validates."
+verify = "A scripted override is recorded in `base.yaml` with its tradeoffs, an excluding pair is refused with the reason, an edited module list reaches the proposal, and each option shows the template flag its pack declares."
+covers = ["CAP-1"]
+after = [5, "1.10"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 7
+type = "story"
+title = "New-project check"
+description = "Stops the `bootstrap` flow before selection, through entry 2's write-nothing `report`, when the target folder already holds a solution, project files, or source code."
+verify = "A folder with a `.sln`, a `.csproj`, or a `.cs` file gets a `report` naming what was found; an empty git repository proceeds."
+covers = ["CAP-1"]
+after = [2]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Charter rendering: ADR, ARCHITECTURE.md, and full architecture.yaml"
+description = "Renders from `charter/base.yaml`, with Jinja2 and the normalizer, the ADR at `docs/adr/architecture.md` (patterns, drivers including `unknown` ones, rejected alternatives, automatic or human decision), `ARCHITECTURE.md`, and the full `architecture.yaml`, keeping language and version pins and adding layers, allowed dependencies, rules each with a stable `id`, naming, and contract locations."
+verify = "Golden files for an automatic and a human decision are byte-identical on three OSes, and the three files agree on patterns, modules, and layers."
+covers = ["CAP-2"]
+after = [1, 3, 4, 5, 6, "1.6"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Bootstrap record and journal rollback"
+description = "Adds rollback of an interrupted bootstrap to entry 1's journal, bumps the record schema to `archshell/record/v2` with the new flow `charter` and an idempotent v1-to-v2 migration in `migrations/` (run by `archshell upgrade` from epic 10), and writes `records/bootstrap/<seq>-charter.yaml` in the same transaction as `charter/base.yaml` and the three charter files."
+verify = "A run killed mid-write leaves no charter file and the next run rolls the journal back; a completed run leaves one `charter` record that validates against `archshell/record/v2`, and the migration turns a v1 record into v2 and is a no-op on a second run."
+covers = ["CAP-2"]
+after = [8, "1.8"]
+hitl = false
+risk = "high"
+references = ["architecture-archshell/architecture-archshell.md#ad-10", "architecture-archshell/architecture-archshell.md#ad-11"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "Golden set draft and review"
+description = "Drafts 15-20 golden requests from the `02-ARQUITECTURA/*` samples, including Spanish and deliberately unclear ones, each with its expected pattern or combination and scripted answers to the discriminators, for the user to approve."
+verify = "The user has approved the expected answer of every case, and the approval is recorded in the plan."
+covers = ["CAP-1"]
+after = [3]
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Golden-set harness and threshold calibration"
+description = "Runs the golden set in CI from recorded drivers and scripted answers through scoring, questions, and the proposal, reports correct, unnecessary-question, and wrong counts, and calibrates the shipped default thresholds."
+verify = "CI fails below 90% correct or on any wrong automatic proposal, and passes at the calibrated defaults."
+covers = ["CAP-1"]
+after = [5, 6, 10]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Refactor sweep"
+description = "Cleans up what the epic's plans and deferred review findings name; scope is set when it starts."
+verify = "The full suite and the import-linter contracts stay green with no behavior change."
+covers = []
+after = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Live end-to-end selection and the epic pre-release"
+description = "Runs `/archshell:init` live in Claude Code over the golden set with the host's own model and over one Spanish request, compares the charter bytes across three OSes, merges to `main` with CI green, and publishes the epic's signed pre-release."
+verify = "The live golden run reaches >= 90% correct and 0 wrong automatic proposals, the Spanish run writes English charter files, CI is green on `main`, and the signed tag publishes to TestPyPI and GitHub Packages."
+covers = ["CAP-1", "CAP-2", "CAP-14"]
+after = [12, "1.11"]
+hitl = true
+risk = "medium"
