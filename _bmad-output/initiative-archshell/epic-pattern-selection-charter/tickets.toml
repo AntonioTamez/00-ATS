@@ -46,13 +46,24 @@ hitl = false
 risk = "high"
 
 [[entry]]
+id = 14
+type = "story"
+title = "Recalibrate card weights so Clean + Screaming can be proposed"
+description = "Adjusts the driver weights of the catalog cards so a clear Clean + Screaming request passes all four FR-4 criteria and gets an automatic proposal. With the weights from entry 3, Clean reaches 0.75 only at `domain_complexity: high`, where Screaming, left out of the Clean + DDD + Onion combination, also scores 1, so the margin is 0. The score formula and the 0.75/0.15 thresholds from entry 4 stay unchanged; any card field other than the weights changes only if the weights alone cannot make the case pass."
+verify = "A scripted clear Clean + Screaming request ends in an automatic Clean + Screaming proposal, every FR-4 table test from entry 4 still passes, and golden bootstrap bytes change only where the proposal does."
+covers = ["CAP-1"]
+after = [3, 4]
+hitl = false
+risk = "medium"
+
+[[entry]]
 id = 5
 type = "story"
 title = "Discriminating questions and the top-two fallback"
 description = "Asks, one at a time and at most five times, the plain-language question on the unknown driver that best separates the top candidates, and when the budget runs out presents the top two with their tradeoffs for the developer to choose, recording the human decision in `charter/base.yaml`."
 verify = "A scripted unclear request gets only separating questions, never more than five, and an exhausted budget ends in a human choice between the top two recorded in `base.yaml`."
 covers = ["CAP-1"]
-after = [2, 4]
+after = [2, 4, 14]
 hitl = false
 risk = "high"
 
