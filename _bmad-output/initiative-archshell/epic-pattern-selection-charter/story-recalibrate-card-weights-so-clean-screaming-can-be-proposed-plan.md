@@ -3,7 +3,7 @@ title: 'Recalibrate card weights so Clean + Screaming can be proposed'
 type: 'feature'
 ticket: '14'
 created: '2026-12-02'
-status: 'built'
+status: done
 baseline_revision: '50a32e1b0c850ce91b56e3af1945a0e7a6de1c48'
 route: 'oneshot'
 route_source: 'auto'

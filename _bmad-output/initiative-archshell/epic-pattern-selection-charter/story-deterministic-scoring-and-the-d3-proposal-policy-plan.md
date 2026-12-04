@@ -3,7 +3,7 @@ title: 'Deterministic scoring and the D3 proposal policy'
 type: 'feature'
 ticket: '4'
 created: '2026-11-30'
-status: 'built'
+status: done
 baseline_revision: '46088d0c66c69cb19080f460ac37f11c8cde6379'
 route: 'full'
 route_source: 'auto'

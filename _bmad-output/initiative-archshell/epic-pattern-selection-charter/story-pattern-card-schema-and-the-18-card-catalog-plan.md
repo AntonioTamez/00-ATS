@@ -3,7 +3,7 @@ title: 'Pattern card schema and the 18-card catalog'
 type: 'feature'
 ticket: '3'
 created: '2026-11-29'
-status: 'built'
+status: done
 baseline_revision: 'cf26ef10d871b7293760462acd55db668f30a2f4'
 route: 'full'
 route_source: 'auto'

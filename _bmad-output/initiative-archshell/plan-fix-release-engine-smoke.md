@@ -3,7 +3,7 @@ title: 'Smoke archshell-engine from the installed wheel in the release clean-ins
 type: 'bugfix'
 ticket: ''
 created: '2026-11-20'
-status: 'built'
+status: 'done'
 baseline_revision: 'ef550a9ce7380d918aab1745b64d6faf9b210c17'
 route: 'oneshot'
 route_source: 'auto'
