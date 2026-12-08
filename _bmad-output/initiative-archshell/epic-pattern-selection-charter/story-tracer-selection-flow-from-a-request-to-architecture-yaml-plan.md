@@ -3,7 +3,7 @@ title: 'Tracer: selection flow from a request to architecture.yaml'
 type: 'feature'
 ticket: '1'
 created: '2026-11-27'
-status: 'built'
+status: done
 baseline_revision: '96c1e65bbcb4a486442c0f7121798e18a04d4547'
 route: 'full'
 route_source: 'auto'

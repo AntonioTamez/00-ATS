@@ -3,7 +3,7 @@ title: 'Close the three low epic-1 findings: config reads, issued() languages, n
 type: 'bugfix'
 ticket: ''
 created: '2026-11-20'
-status: 'built'
+status: 'done'
 baseline_revision: '6872d5d31659adb95528a37cb9ad35ef6cbd53ec'
 route: 'oneshot'
 route_source: 'auto'
